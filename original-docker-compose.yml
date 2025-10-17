@@ -2,7 +2,6 @@ name: genieacs
 services:
   genieacs:
     cpu_shares: 90
-    command: []
     container_name: genieacs
     depends_on:
       mongo:
@@ -22,31 +21,17 @@ services:
       - GENIEACS_UI_ACCESS_LOG_FILE=/var/log/genieacs/genieacs-ui-access.log
       - GENIEACS_UI_JWT_SECRET=changeme
     image: drumsergio/genieacs:latest
-    labels:
-      icon: https://genieacs.com/images/favicon.png
     ports:
-      - target: 7547
-        published: "7547"
-        protocol: tcp
-      - target: 7557
-        published: "7557"
-        protocol: tcp
-      - target: 7567
-        published: "7567"
-        protocol: tcp
-      - target: 3000
-        published: "3000"
-        protocol: tcp
+      - "7547:7547"
+      - "7557:7557"
+      - "7567:7567"
+      - "3000:3000"
     restart: always
-    volumes: []
-    devices: []
-    cap_add: []
     networks:
       - genieacs_network
-    privileged: false
+
   mongo:
     cpu_shares: 90
-    command: []
     container_name: mongo-genieacs
     deploy:
       resources:
@@ -58,27 +43,10 @@ services:
     expose:
       - "27017"
     image: mongo:4.4.6
-    labels:
-      icon: https://genieacs.com/images/favicon.png
     restart: always
-    ports: []
-    volumes: []
-    devices: []
-    cap_add: []
     networks:
       - genieacs_network
-    privileged: false
+
 networks:
   genieacs_network:
     name: genieacs_network
-x-casaos:
-  author: self
-  category: self
-  hostname: ""
-  icon: https://genieacs.com/images/favicon.png
-  index: /
-  port_map: "3000"
-  scheme: http
-  store_app_id: genieacs
-  title:
-    custom: Genieacs
